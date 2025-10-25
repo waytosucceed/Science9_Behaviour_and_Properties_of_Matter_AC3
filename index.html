@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 3</title>
+    <link rel="icon" type="image/x-icon" href= "Logo_last.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <style>
+        body {
+            /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* .header {
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            padding: 15px 0;
+            background: linear-gradient(90deg, #2c3e50 0%, #3498db 100%);
+            margin-bottom: 30px;
+        } */
+        
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px auto;
+            /* max-width: 1000px; */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .activity-title {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .subject-badge {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #4ecdc4;
+            transition: all 0.3s ease;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .question-number {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .answer-btn {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+        }
+        
+        .answer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+            background: linear-gradient(45deg, #44a08d, #4ecdc4);
+        }
+        
+        .hide-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff5252);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .hide-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+            background: linear-gradient(45deg, #ff5252, #ff6b6b);
+        }
+        
+        .answer-content {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #4ecdc4;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .answer-title {
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .state-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 3px solid #ff6b6b;
+        }
+        
+        .state-title {
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .examples {
+            background: rgba(78, 205, 196, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-style: italic;
+            color: #2c3e50;
+        }
+        
+        .instructions-section {
+            background: linear-gradient(135deg, #EEEEEE 0%, #E8E8E8 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructions-title {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .instructions-list {
+            font-size: 1.2rem;
+            color: #34495e;
+            line-height: 1.8;
+        }
+        
+        .instructions-list li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+        }
+        
+        .instructions-list a {
+            color: #3498db;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .instructions-list a:hover {
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="header" style="width:100%; box-shadow:5px 5px 10px rgb(0, 0, 0); padding-bottom:10px;">
+        <img src="Logo.png" width="5%" style="float:left; margin-top:22px;" class="img-responsive">
+        <span><img src="header.png" width="30%" height="auto" class="img-responsive"></span>
+    </div>
+
+    <div class="container">
+        <div class="main-container">
+            <h1 class="activity-title">Short Answer Questions</h1>
+            <!-- <div class="text-center">
+                <span class="subject-badge">MATTER & ATOMIC STRUCTURE</span>
+            </div> -->
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q1</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                Why does water become colored when a tea bag is left in it, but not when a rock is placed in it? Explain using the concept of diffusion.
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer1', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer1" class="answer-content" style="display: none;">
+                <div class="answer-title">Answer:</div>
+                <p>
+                    The water becomes colored when a tea bag is left in it because the tea particles move from an area of higher concentration to an area of lower concentration by diffusion. In contrast, a rock is a solid and does not dissolve in water. Insoluble solids have tightly packed particles, so they don’t spread out or show diffusion, and the water stays the same. 
+                </p>
+           
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q2</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                The diagram below shows two thermometers containing a liquid called mercury. Based on the diagram, explain why in the first thermometer the mercury rises when heated and why in the second thermometer it sinks when cooled.
+                <br><img width="30%" src="./1.png" alt="">
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer2', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer2" class="answer-content" style="display: none;">
+                <div class="answer-title">Answer:</div>
+                <p>
+                  The mercury in the first thermometer rises when heated because heat causes the mercury particles to expand and move faster, occupying more space. In the second thermometer, the mercury sinks when cooled because the particles lose energy, move slower, and occupy less space, causing the level to fall.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q3</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                A deodorant spray can often carry a warning: 'Do not expose to temperatures above 50°C.' Explain why this warning is given.
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer3', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer3" class="answer-content" style="display: none;">
+                <div class="answer-title">Answer:</div>
+                <p>
+                   A deodorant spray can carry a warning not to expose it to temperatures above 50°C because the liquid and gas inside expand when heated. As the temperature rises, the particles move faster and take up more space, increasing the pressure inside the can. If the pressure becomes too high, the can may burst or explode.
+                
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q4</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+               A glass may crack if it is heated and then suddenly placed in cold water. Explain why this happens.
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer4', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer4" class="answer-content" style="display: none;">
+                <div class="answer-title">Answer:</div>
+                <p>
+                   When a glass is heated and then suddenly placed in cold water, it may crack because heating causes the particles in the glass to move faster, making it expand. If it is then rapidly cooled, the outer part contracts quickly while the inner part remains hot and expanded. This difference creates internal stress, which can be too strong for the glass to withstand, causing it to crack or break.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q5</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                Why is a sponge compressible even though solids are usually incompressible?
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer5', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer5" class="answer-content" style="display: none;">
+                <div class="answer-title">Answer:</div>
+                <p>
+                   Solids are generally incompressible, but a sponge is compressible because, although it is made of solid material, it contains many tiny air pockets. When you press the sponge, the air is squeezed out, allowing it to compress easily. Once the pressure is released, the air returns, and the sponge regains its original shape. This makes a sponge compressible even though it is technically a solid.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q6</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                What is the effect of expansion and contraction on density and compressibility of matter?
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer6', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer6" class="answer-content" style="display: none;">
+                <div class="answer-title">Answer:</div>
+                When matter expands due to heating, its particles move farther apart, making it less dense and more compressible. Conversely, when matter contracts due to cooling, its particles come closer together, increasing its density and making it less compressible.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="d-flex align-items-start">
+        <span class="question-number">Q7</span>
+        <div class="flex-grow-1">
+            <div class="question-text">
+                Why does a piece of wood float on water while a rock sinks? Explain the role of density in floating and sinking.
+            </div>
+            <button class="answer-btn" onclick="toggleAnswer('answer7', this)">
+                🔍 Show Answer
+            </button>
+            <div id="answer7" class="answer-content" style="display: none;">
+                <div class="answer-title">Answer:</div>
+                Floating and sinking depend on the density of an object compared to the liquid. If an object is less dense than the liquid, it will float; if it is denser, it will sink. Generally, solids are denser than liquids, but there are exceptions. For example, wood is less dense than water, so it floats, while a rock is denser than water, so it sinks.
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+            <!-- Instructions Section -->
+            <div class="instructions-section">
+                <h3 class="instructions-title">📋 Instructions</h3>
+                <ol class="instructions-list">
+                    <li>Click on the link <a href="https://docs.google.com/document/u/0/?ec=asw-docs-globalnav-goto" target="_blank"><strong>here</strong></a>👈.</li>
+                    <li>When Google Docs opens, click on the Blank Doc option.</li>
+                    <li>Click on the blank tab at the top left-hand corner that says <strong>'Untitled doc'</strong> and name your document.</li>
+                    <li>Write your reflective narrative, highlighting the figures of speech as instructed.</li>
+                    <li>Once done, click on <strong>Share</strong> in the top right corner of the screen.</li>
+                    <li>Change the <strong>General Access</strong> mode from <strong>'Restricted'</strong> to <strong>"Anyone with the link"</strong>.</li>
+                    <li>Then copy the link and share it in the chat.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(answerId, button) {
+            const answerDiv = document.getElementById(answerId);
+            
+            if (answerDiv.style.display === 'none') {
+                answerDiv.style.display = 'block';
+                button.innerHTML = '🙈 Hide Answer';
+                button.className = 'hide-btn';
+            } else {
+                answerDiv.style.display = 'none';
+                button.innerHTML = '🔍 Show Answer';
+                button.className = 'answer-btn';
+            }
+        }
+    </script>
+</body>
+</html>
